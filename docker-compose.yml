@@ -1,0 +1,15 @@
+services:
+  pdf-info-extractor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pdf-info-extractor:1.0.0
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      MAX_UPLOAD_MB: "50"
+      AIRGAPPED: "true"
+    volumes:
+      - .:/data
+    working_dir: /data

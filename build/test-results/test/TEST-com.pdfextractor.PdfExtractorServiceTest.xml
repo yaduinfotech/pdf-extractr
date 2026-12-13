@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pdfextractor.PdfExtractorServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-13T14:08:06.709Z" hostname="RASU-HP" time="2.118">
+  <properties/>
+  <testcase name="detectsTamperedSignedPdf" classname="com.pdfextractor.PdfExtractorServiceTest" time="1.613"/>
+  <testcase name="extractsFormFieldsSignatureBlocksAndVerifiesSignature" classname="com.pdfextractor.PdfExtractorServiceTest" time="0.495"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 13, 2026 7:38:08 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+Dec 13, 2026 7:38:08 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+]]></system-err>
+</testsuite>

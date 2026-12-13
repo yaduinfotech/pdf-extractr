@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pdfextractor.PdfFormFillAndSignTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-13T14:08:08.832Z" hostname="RASU-HP" time="2.27">
+  <properties/>
+  <testcase name="listsDscCertificatesAndRejectsResigningSignedField" classname="com.pdfextractor.PdfFormFillAndSignTest" time="0.784"/>
+  <testcase name="fillsFormAndAppendsMultipleDscSignaturesAllVerified" classname="com.pdfextractor.PdfFormFillAndSignTest" time="1.445"/>
+  <testcase name="fillsAllAcroFormFieldTypesCleanly" classname="com.pdfextractor.PdfFormFillAndSignTest" time="0.041"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 13, 2026 7:38:09 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+Dec 13, 2026 7:38:10 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+Dec 13, 2026 7:38:10 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+]]></system-err>
+</testsuite>

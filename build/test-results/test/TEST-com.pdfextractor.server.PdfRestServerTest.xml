@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pdfextractor.server.PdfRestServerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-13T14:08:11.118Z" hostname="RASU-HP" time="1.795">
+  <properties/>
+  <testcase name="fillSignAndAppendMultipleSignaturesViaRestApi" classname="com.pdfextractor.server.PdfRestServerTest" time="1.475"/>
+  <testcase name="healthAndInspectMultipartEndpoint" classname="com.pdfextractor.server.PdfRestServerTest" time="0.318"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Dec 13, 2026 7:38:12 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+Dec 13, 2026 7:38:12 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+Dec 13, 2026 7:38:12 PM org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField constructAppearances
+WARNING: Appearance generation for signature fields not implemented here. You need to generate/update that manually, see the CreateVisibleSignature*.java files in the examples subproject of the source code download
+]]></system-err>
+</testsuite>

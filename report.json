@@ -1,0 +1,778 @@
+{
+  "metadata": {
+    "fileName": "form.pdf",
+    "fileSizeBytes": 1402255,
+    "pdfVersion": "1.7",
+    "pageCount": 3,
+    "encrypted": false,
+    "hasAcroForm": true,
+    "hasXfa": false,
+    "title": null,
+    "author": "Johan Johansson",
+    "subject": null,
+    "keywords": null,
+    "creator": "Microsoft® Word 2013",
+    "producer": "Microsoft® Word 2013",
+    "creationDate": "2018-05-25T23:48:05Z",
+    "modificationDate": "2026-12-13T13:37:42Z"
+  },
+  "formFields": [
+    {
+      "fullyQualifiedName": "required",
+      "partialName": "required",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "Raviinder",
+      "defaultValue": "",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": true,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "false",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 89.548,
+          "y": 634.822,
+          "width": 203.044,
+          "height": 22.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "email",
+      "partialName": "email",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "rasu2027@gmail.com",
+      "defaultValue": "",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "false",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 318.266,
+          "y": 634.822,
+          "width": 203.044,
+          "height": 22.0,
+          "annotationName": "cdc47b7041524571-7b2d93017fe77bf7",
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "radio",
+      "partialName": "radio",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "RadioButton",
+      "value": "Yes",
+      "defaultValue": null,
+      "selectedValues": [
+        "Yes"
+      ],
+      "options": [
+        "Yes",
+        "No",
+        "Maybe"
+      ],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "radiosInUnison": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 90.6887,
+          "y": 568.667,
+          "width": 18.000305,
+          "height": 18.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        },
+        {
+          "pageNumber": 1,
+          "x": 90.6887,
+          "y": 548.134,
+          "width": 18.000305,
+          "height": 18.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        },
+        {
+          "pageNumber": 1,
+          "x": 90.6887,
+          "y": 527.6,
+          "width": 18.000305,
+          "height": 18.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "checkbox2",
+      "partialName": "checkbox2",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "CheckBox",
+      "value": "Yellow",
+      "defaultValue": null,
+      "selectedValues": [
+        "Yellow"
+      ],
+      "options": [
+        "Yellow"
+      ],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": true,
+      "properties": {
+        "onValue": "Yellow"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 318.266,
+          "y": 547.563,
+          "width": 18.0,
+          "height": 18.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "checkbox1",
+      "partialName": "checkbox1",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "CheckBox",
+      "value": "Off",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [
+        "Red"
+      ],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": false,
+      "properties": {
+        "onValue": "Red"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 318.266,
+          "y": 568.097,
+          "width": 18.0,
+          "height": 18.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "checkbox3",
+      "partialName": "checkbox3",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "CheckBox",
+      "value": "Off",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [
+        "Blue"
+      ],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": false,
+      "properties": {
+        "onValue": "Blue"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 318.266,
+          "y": 527.03,
+          "width": 18.0,
+          "height": 18.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "calc1",
+      "partialName": "calc1",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "10",
+      "defaultValue": "",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "false",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 89.548,
+          "y": 456.867,
+          "width": 47.904,
+          "height": 22.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "calc2",
+      "partialName": "calc2",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "20",
+      "defaultValue": "",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "false",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 153.429,
+          "y": 456.867,
+          "width": 53.608,
+          "height": 22.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "calcsum",
+      "partialName": "calcsum",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "30",
+      "defaultValue": "",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "false",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 224.155,
+          "y": 456.867,
+          "width": 65.58499,
+          "height": 22.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "hidden",
+      "partialName": "hidden",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "This is the hidden field",
+      "defaultValue": "This is the hidden field",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "false",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 318.836,
+          "y": 457.438,
+          "width": 150.0,
+          "height": 22.0,
+          "annotationName": null,
+          "hidden": true,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "listbox",
+      "partialName": "listbox",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Ch",
+      "fieldClass": "ListBox",
+      "value": "April",
+      "defaultValue": null,
+      "selectedValues": [
+        "April"
+      ],
+      "options": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiSelect": "false",
+        "commitOnSelChange": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 91.2591,
+          "y": 340.134,
+          "width": 200.9549,
+          "height": 66.867004,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "field-specific",
+      "partialName": "field-specific",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "Change this textuhhuhuh",
+      "defaultValue": "Change this text",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "false",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 318.836,
+          "y": 383.86,
+          "width": 201.33398,
+          "height": 22.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "hide",
+      "partialName": "hide",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 319.407,
+          "y": 351.638,
+          "width": 65.155,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "show",
+      "partialName": "show",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 392.414,
+          "y": 351.638,
+          "width": 65.156006,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "dropdown",
+      "partialName": "dropdown",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Ch",
+      "fieldClass": "ComboBox",
+      "value": "Boat",
+      "defaultValue": null,
+      "selectedValues": [
+        "Boat"
+      ],
+      "options": [
+        "Airplane",
+        "Bicycle",
+        "Boat",
+        "Bus",
+        "Car",
+        "Truck",
+        "Motorcycle"
+      ],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiSelect": "false",
+        "commitOnSelChange": "false",
+        "editable": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 90.1183,
+          "y": 270.645,
+          "width": 199.76271,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "multiline",
+      "partialName": "multiline",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Tx",
+      "fieldClass": "TextField",
+      "value": "okkk",
+      "defaultValue": "",
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {
+        "multiline": "true",
+        "password": "false",
+        "comb": "false"
+      },
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 90.6887,
+          "y": 149.438,
+          "width": 429.4813,
+          "height": 68.2,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "reset",
+      "partialName": "reset",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 464.281,
+          "y": 351.638,
+          "width": 56.02899,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        },
+        {
+          "pageNumber": 1,
+          "x": 230.429,
+          "y": 86.4161,
+          "width": 71.999985,
+          "height": 19.9999,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "submit",
+      "partialName": "submit",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 1,
+          "x": 314.844,
+          "y": 86.9865,
+          "width": 72.0,
+          "height": 19.999496,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "prevpage2",
+      "partialName": "prevpage2",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 2,
+          "x": 72.4369,
+          "y": 628.267,
+          "width": 101.2821,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "nextpage2",
+      "partialName": "nextpage2",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 2,
+          "x": 450.143,
+          "y": 628.459,
+          "width": 89.79901,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "google",
+      "partialName": "google",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 2,
+          "x": 237.129,
+          "y": 629.034,
+          "width": 137.45401,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    },
+    {
+      "fullyQualifiedName": "firstpage",
+      "partialName": "firstpage",
+      "alternateName": null,
+      "mappingName": null,
+      "fieldType": "Btn",
+      "fieldClass": "PushButton",
+      "value": "",
+      "defaultValue": null,
+      "selectedValues": [],
+      "options": [],
+      "readOnly": true,
+      "required": false,
+      "noExport": false,
+      "checked": null,
+      "properties": {},
+      "widgets": [
+        {
+          "pageNumber": 3,
+          "x": 240.0,
+          "y": 625.015,
+          "width": 150.086,
+          "height": 20.0,
+          "annotationName": null,
+          "hidden": false,
+          "printed": true
+        }
+      ]
+    }
+  ],
+  "signatureBlocks": [],
+  "standaloneSignatures": [],
+  "xfaXmlPreview": null
+}

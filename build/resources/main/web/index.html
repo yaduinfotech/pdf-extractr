@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Inspector, Form Filler &amp; DSC Signer (On-Premise)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #111c33;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--ok);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 20px 48px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 92px; font-family: ui-monospace, Consolas, monospace; }
+    button.primary {
+      margin-top: 14px;
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    .hidden { display: none; }
+    .status { margin-top: 12px; font-size: 0.9rem; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    pre {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      max-height: 480px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill-ok { color: var(--ok); font-weight: 600; }
+    .pill-warn { color: var(--warn); font-weight: 600; }
+    .pill-err { color: var(--err); font-weight: 600; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>PDF Inspector, Form Filler &amp; DSC Signer</h1>
+  <span id="healthBadge" class="badge">On-Premise Standalone Ready</span>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('inspect', this)">1. Inspect PDF</button>
+    <button class="tab-btn" onclick="switchTab('fill', this)">2. Fill Form Fields</button>
+    <button class="tab-btn" onclick="switchTab('sign', this)">3. Append DSC Signature</button>
+  </div>
+
+  <!-- INSPECT -->
+  <section id="tab-inspect" class="card">
+    <div class="grid">
+      <div>
+        <label>PDF File</label>
+        <input type="file" id="inspectFile" accept="application/pdf,.pdf" />
+      </div>
+      <div>
+        <label>PDF Password (optional)</label>
+        <input type="password" id="inspectPassword" placeholder="Leave blank if unencrypted" />
+      </div>
+    </div>
+    <button class="primary" onclick="runInspect()">Inspect PDF</button>
+    <div id="inspectStatus" class="status"></div>
+    <div id="inspectSummary" class="hidden" style="margin-top:16px;"></div>
+    <pre id="inspectJson" class="hidden"></pre>
+  </section>
+
+  <!-- FILL -->
+  <section id="tab-fill" class="card hidden">
+    <div class="grid">
+      <div>
+        <label>Input PDF File</label>
+        <input type="file" id="fillFile" accept="application/pdf,.pdf" />
+      </div>
+      <div>
+        <label>PDF Password (optional)</label>
+        <input type="password" id="fillPassword" />
+      </div>
+      <div>
+        <label>Flatten Fields (unsigned PDFs only)</label>
+        <select id="fillFlatten">
+          <option value="false">No (keep editable)</option>
+          <option value="true">Yes (flatten)</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <label>Form Field Values (JSON object)</label>
+      <textarea id="fillFields">{
+  "fullName": "Jane Doe",
+  "termsAccepted": "true"
+}</textarea>
+    </div>
+    <button class="primary" onclick="runFill()">Fill &amp; Download PDF</button>
+    <div id="fillStatus" class="status"></div>
+  </section>
+
+  <!-- SIGN -->
+  <section id="tab-sign" class="card hidden">
+    <div class="grid">
+      <div>
+        <label>Input PDF File</label>
+        <input type="file" id="signFile" accept="application/pdf,.pdf" />
+      </div>
+      <div>
+        <label>DSC Keystore (.pfx / .p12 / .jks)</label>
+        <input type="file" id="signKeystore" accept=".pfx,.p12,.jks" />
+      </div>
+      <div>
+        <label>Keystore Password / PIN</label>
+        <input type="password" id="signKeystorePwd" />
+      </div>
+      <div>
+        <label>Alias (optional)</label>
+        <input type="text" id="signAlias" placeholder="Auto-select if single key" />
+      </div>
+      <div>
+        <label>Signature Field Name (optional)</label>
+        <input type="text" id="signField" placeholder="e.g. witnessSignature" />
+      </div>
+      <div>
+        <label>Page Number (1-based)</label>
+        <input type="number" id="signPage" value="1" min="1" />
+      </div>
+      <div>
+        <label>Signature Rect x,y,w,h (optional)</label>
+        <input type="text" id="signRect" placeholder="50,420,220,60" />
+      </div>
+      <div>
+        <label>SubFilter</label>
+        <select id="signSubFilter">
+          <option value="adbe.pkcs7.detached">adbe.pkcs7.detached</option>
+          <option value="ETSI.CAdES.detached">ETSI.CAdES.detached</option>
+        </select>
+      </div>
+      <div>
+        <label>Reason (optional)</label>
+        <input type="text" id="signReason" placeholder="Approved" />
+      </div>
+      <div>
+        <label>Location (optional)</label>
+        <input type="text" id="signLocation" placeholder="On-Premise" />
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <label>Optional Fields to Fill Before Signing (JSON object, or leave {})</label>
+      <textarea id="signFields">{}</textarea>
+    </div>
+    <button class="primary" onclick="runSign()">Sign &amp; Download PDF</button>
+    <div id="signStatus" class="status"></div>
+  </section>
+</main>
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.remove('hidden');
+    btn.classList.add('active');
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  async function runInspect() {
+    const file = document.getElementById('inspectFile').files[0];
+    const status = document.getElementById('inspectStatus');
+    const summary = document.getElementById('inspectSummary');
+    const jsonEl = document.getElementById('inspectJson');
+    if (!file) { status.className = 'status err'; status.textContent = 'Select a PDF file.'; return; }
+
+    status.className = 'status'; status.textContent = 'Inspecting...';
+    const fd = new FormData();
+    fd.append('file', file);
+    const pwd = document.getElementById('inspectPassword').value;
+    if (pwd) fd.append('password', pwd);
+
+    try {
+      const res = await fetch('/api/v1/pdf/inspect', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Inspect failed');
+
+      status.className = 'status ok';
+      status.textContent = `Extracted ${data.formFields.length} form field(s) and ${data.signatureBlocks.length} signature block(s).`;
+
+      let html = `<h3>Form Fields (${data.formFields.length})</h3>`;
+      if (data.formFields.length) {
+        html += '<table><tr><th>Name</th><th>Type</th><th>Value</th><th>Page</th></tr>';
+        for (const f of data.formFields) {
+          const pg = f.widgets?.[0]?.pageNumber ?? '-';
+          html += `<tr><td>${esc(f.fullyQualifiedName)}</td><td>${esc(f.fieldClass)}</td><td>${esc(f.value)}</td><td>${pg}</td></tr>`;
+        }
+        html += '</table>';
+      }
+      html += `<h3 style="margin-top:16px;">Signature Blocks (${data.signatureBlocks.length})</h3>`;
+      if (data.signatureBlocks.length) {
+        html += '<table><tr><th>Field</th><th>Status</th><th>Signer</th><th>Verification</th></tr>';
+        for (const b of data.signatureBlocks) {
+          const d = b.signatureDetails;
+          const st = b.signed ? '<span class="pill-ok">SIGNED</span>' : '<span class="pill-warn">UNSIGNED</span>';
+          const ver = d ? (d.signatureValid ? `<span class="pill-ok">${esc(d.verificationStatus)}</span>` : `<span class="pill-err">${esc(d.verificationStatus)}</span>`) : '-';
+          html += `<tr><td>${esc(b.fieldName)}</td><td>${st}</td><td>${esc(d?.signerName ?? '-')}</td><td>${ver}</td></tr>`;
+        }
+        html += '</table>';
+      }
+      summary.innerHTML = html;
+      summary.classList.remove('hidden');
+      jsonEl.textContent = JSON.stringify(data, null, 2);
+      jsonEl.classList.remove('hidden');
+    } catch (e) {
+      status.className = 'status err'; status.textContent = e.message;
+    }
+  }
+
+  async function runFill() {
+    const file = document.getElementById('fillFile').files[0];
+    const status = document.getElementById('fillStatus');
+    if (!file) { status.className = 'status err'; status.textContent = 'Select a PDF file.'; return; }
+
+    status.className = 'status'; status.textContent = 'Filling form fields...';
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('fields', document.getElementById('fillFields').value);
+    fd.append('flatten', document.getElementById('fillFlatten').value);
+    const pwd = document.getElementById('fillPassword').value;
+    if (pwd) fd.append('password', pwd);
+
+    try {
+      const res = await fetch('/api/v1/pdf/fill', { method: 'POST', body: fd });
+      if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Fill failed'); }
+      const blob = await res.blob();
+      downloadBlob(blob, 'filled-' + file.name);
+      status.className = 'status ok';
+      status.textContent = 'Filled PDF downloaded.';
+    } catch (e) {
+      status.className = 'status err'; status.textContent = e.message;
+    }
+  }
+
+  async function runSign() {
+    const file = document.getElementById('signFile').files[0];
+    const ks = document.getElementById('signKeystore').files[0];
+    const status = document.getElementById('signStatus');
+    if (!file || !ks) { status.className = 'status err'; status.textContent = 'Select both a PDF and a DSC keystore (.pfx/.p12/.jks).'; return; }
+
+    status.className = 'status'; status.textContent = 'Signing PDF...';
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('keystore', ks);
+    fd.append('keystorePassword', document.getElementById('signKeystorePwd').value);
+    fd.append('sigPage', document.getElementById('signPage').value);
+    fd.append('subFilter', document.getElementById('signSubFilter').value);
+    const fieldsRaw = document.getElementById('signFields').value.trim();
+    if (fieldsRaw && fieldsRaw !== '{}') fd.append('fields', fieldsRaw);
+    for (const [k, id] of [['alias','signAlias'],['sigField','signField'],['sigRect','signRect'],['reason','signReason'],['location','signLocation']]) {
+      const v = document.getElementById(id).value.trim();
+      if (v) fd.append(k, v);
+    }
+
+    try {
+      const res = await fetch('/api/v1/pdf/sign', { method: 'POST', body: fd });
+      if (!res.ok) { const e = await res.json(); throw new Error(e.error || 'Signing failed'); }
+      const blob = await res.blob();
+      downloadBlob(blob, 'signed-' + file.name);
+      status.className = 'status ok';
+      status.textContent = 'Signed PDF downloaded (Signatures total: ' + (res.headers.get('X-Signatures-After') || '?') + ').';
+    } catch (e) {
+      status.className = 'status err'; status.textContent = e.message;
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

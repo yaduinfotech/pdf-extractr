@@ -1,0 +1,6 @@
+*
+!build/
+build/*
+!build/libs/
+build/libs/*
+!build/libs/pdf-info-extractor.jar
